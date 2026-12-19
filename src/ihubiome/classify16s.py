@@ -10,9 +10,9 @@ from __future__ import annotations
 import statistics
 from dataclasses import dataclass, field
 
-from grokbiome.align import clean_sequence, kmer_containment, kmers_of, sequence_identity
-from grokbiome.names import genus_of
-from grokbiome.thresholds import (
+from ihubiome.align import clean_sequence, kmer_containment, kmers_of, sequence_identity
+from ihubiome.names import genus_of
+from ihubiome.thresholds import (
     AMBIGUITY_MARGIN,
     RELATIVE_IDENTITY_WINDOW,
     SPECIES_16S_IDENTITY,

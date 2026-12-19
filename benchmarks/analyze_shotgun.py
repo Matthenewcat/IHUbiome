@@ -11,8 +11,8 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from grokbiome.culturomics import load_library
-from grokbiome.names import genus_of, name_keys
+from ihubiome.culturomics import load_library
+from ihubiome.names import genus_of, name_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "benchmarks" / "cache"

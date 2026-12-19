@@ -1,5 +1,5 @@
-from grokbiome.names import binomial, name_keys, normalize_name
-from grokbiome.qc import QcThresholds, poor_quality_reasons
+from ihubiome.names import binomial, name_keys, normalize_name
+from ihubiome.qc import QcThresholds, poor_quality_reasons
 
 
 def test_metaphlan_and_synonym_keys():

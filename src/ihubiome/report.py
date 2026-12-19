@@ -18,7 +18,7 @@ def _pct(value: object) -> str:
 
 
 def to_markdown(result: dict) -> str:
-    lines = ["# grokbiome report", ""]
+    lines = ["# IHUbiome report", ""]
     lines.append(f"Input: {result.get('input_type') or result.get('mode')}")
     if result.get("platform"):
         lines.append(f"Platform: {result['platform']} ({result.get('chemistry', '')})")

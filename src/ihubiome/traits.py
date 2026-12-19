@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from grokbiome.names import name_keys
+from ihubiome.names import name_keys
 
 DATA_PATH = Path(__file__).resolve().parent / "data" / "traits" / "traits.jsonl"
 TRAIT_FIELDS = (

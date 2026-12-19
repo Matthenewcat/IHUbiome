@@ -23,9 +23,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 TEAMS = ROOT / "data" / "teams"
 CACHE = TEAMS / ".cache"
-SPECIES = ROOT / "src" / "grokbiome" / "data" / "culturomics" / "species.jsonl"
+SPECIES = ROOT / "src" / "ihubiome" / "data" / "culturomics" / "species.jsonl"
 INDEX = ROOT / "data" / "validation_lists" / "ijsem_validation_index.tsv"
-UA = {"User-Agent": "grokbiome/0.1 (team chronology; https://github.com/Matthenewcat/grokbiome)"}
+UA = {"User-Agent": "ihubiome/0.1 (team chronology; mailto:noreply@cursor.com)"}
 
 SP_NOV = re.compile(
     r"\b([A-Z][a-z]{2,}(?:\s+[a-z]{3,}){1,2})\s+(?:(?:gen|comb)\.\s*nov\.?,?\s+)?sp\.\s*nov",

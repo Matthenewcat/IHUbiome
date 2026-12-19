@@ -34,10 +34,10 @@ from verify_species_articles import classify, journal_of, plain  # noqa: E402
 CACHE = ROOT / "data" / "teams" / ".cache" / "verify"
 EXTRA = ROOT / "data" / "teams" / ".cache" / "author_extra"
 SPECIES_TSV = ROOT / "data" / "teams" / "culturomics_species_by_team.tsv"
-LIB = ROOT / "src" / "grokbiome" / "data" / "culturomics" / "species.jsonl"
+LIB = ROOT / "src" / "ihubiome" / "data" / "culturomics" / "species.jsonl"
 OUT = ROOT / "data" / "teams" / "ihumi_top_authors.tsv"
 NOTE = ROOT / "data" / "teams" / "ihumi_top_authors_note.txt"
-UA = {"User-Agent": "grokbiome/0.1 (IHUMI author ranking; https://github.com/Matthenewcat/grokbiome)"}
+UA = {"User-Agent": "ihubiome/0.1 (IHUMI author ranking; mailto:noreply@cursor.com)"}
 PARTICLES = {"de", "di", "du", "la", "le", "van", "von", "da", "del", "della"}
 # Europe PMC swapped lastName and firstName on a few SIGS records
 # ("Didier R" with firstName Raoult). Only these surnames are corrected.

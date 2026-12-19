@@ -1,6 +1,6 @@
 # Contributing
 
-grokbiome is a scientific reference tool. Additions should stay reproducible and should not invent taxonomy.
+IHUbiome is a scientific reference tool. Additions should stay reproducible and should not invent taxonomy.
 
 ## Development
 
@@ -10,7 +10,7 @@ ruff check src tests scripts
 pytest
 ```
 
-Tests run offline. Do not put an API key in CI. `GROKBIOME_OFFLINE=1` is the expected mode for automated checks.
+Tests run offline. Do not put an API key in CI. `IHUBIOME_OFFLINE=1` is the expected mode for automated checks. The IHUbiome prior-art tests use the bundled `nt` excerpt and synthetic assemblies; they must not call NCBI BLAST, Europe PMC, or patent sites.
 
 ## Culturomics records
 

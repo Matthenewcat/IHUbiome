@@ -24,8 +24,8 @@ TEAMS = ROOT / "data" / "teams"
 CACHE = TEAMS / ".cache" / "verify"
 SPECIES_TSV = TEAMS / "culturomics_species_by_team.tsv"
 INDEX = ROOT / "data" / "validation_lists" / "ijsem_validation_index.tsv"
-LIB = ROOT / "src" / "grokbiome" / "data" / "culturomics" / "species.jsonl"
-UA = {"User-Agent": "grokbiome/0.1 (article verification; https://github.com/Matthenewcat/grokbiome)"}
+LIB = ROOT / "src" / "ihubiome" / "data" / "culturomics" / "species.jsonl"
+UA = {"User-Agent": "ihubiome/0.1 (article verification; mailto:noreply@cursor.com)"}
 
 ACC_RE = re.compile(r"\b([A-Z]{1,2}_?\d{5,8})\b")
 TEAM_SIGNALS = {

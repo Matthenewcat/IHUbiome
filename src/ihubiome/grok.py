@@ -37,12 +37,16 @@ Do not give clinical advice. The closing disclaimer must say the report is not f
 """
 
 
+def _env(name: str, legacy: str, default: str = "") -> str:
+    return os.environ.get(name) or os.environ.get(legacy) or default
+
+
 def offline_requested() -> bool:
-    return os.environ.get("GROKBIOME_OFFLINE", "").strip() in {"1", "true", "TRUE", "yes"}
+    return _env("IHUBIOME_OFFLINE", "GROKBIOME_OFFLINE").strip() in {"1", "true", "TRUE", "yes"}
 
 
 def _cache_dir() -> Path:
-    path = Path(os.environ.get("GROKBIOME_CACHE", Path.home() / ".cache" / "grokbiome"))
+    path = Path(_env("IHUBIOME_CACHE", "GROKBIOME_CACHE", str(Path.home() / ".cache" / "ihubiome")))
     path.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -127,7 +131,7 @@ def _public_result(result: dict) -> dict:
 def explain(result: dict, lookup, *, offline: bool = False, model: str | None = None) -> dict:
     if offline or offline_requested() or not os.environ.get("XAI_API_KEY"):
         return template_narrative(result)
-    model_name = model or os.environ.get("GROKBIOME_MODEL", DEFAULT_MODEL)
+    model_name = model or _env("IHUBIOME_MODEL", "GROKBIOME_MODEL", DEFAULT_MODEL)
     cache_key = hashlib.sha256(
         json.dumps({"model": model_name, "result": _public_result(result)}, sort_keys=True).encode()
     ).hexdigest()

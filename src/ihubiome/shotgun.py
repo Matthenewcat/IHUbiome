@@ -13,9 +13,9 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from grokbiome.align import clean_sequence, kmer_containment, kmers_of, sequence_identity
-from grokbiome.parsers import SequenceRecord
-from grokbiome.thresholds import chemistry_thresholds
+from ihubiome.align import clean_sequence, kmer_containment, kmers_of, sequence_identity
+from ihubiome.parsers import SequenceRecord
+from ihubiome.thresholds import chemistry_thresholds
 
 
 @dataclass(frozen=True)

@@ -12,9 +12,9 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from grokbiome.classify16s import assign_within_top_window, em_assign_identities
-from grokbiome.names import genus_of, name_keys
-from grokbiome.thresholds import NANOPORE_R9_TOLERANT, RELATIVE_IDENTITY_WINDOW
+from ihubiome.classify16s import assign_within_top_window, em_assign_identities
+from ihubiome.names import genus_of, name_keys
+from ihubiome.thresholds import NANOPORE_R9_TOLERANT, RELATIVE_IDENTITY_WINDOW
 
 ROOT = Path(__file__).resolve().parents[1]
 WORK = ROOT / "benchmarks" / "cache" / "work"
@@ -25,7 +25,7 @@ EDGES = [0.80, 0.85, 0.90, 0.92, 0.94, 0.95, 0.96, 0.97, 0.98, 0.9865, 1.01]
 
 def cult_keys() -> set[str]:
     keys: set[str] = set()
-    path = ROOT / "src" / "grokbiome" / "data" / "culturomics" / "species.jsonl"
+    path = ROOT / "src" / "ihubiome" / "data" / "culturomics" / "species.jsonl"
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue

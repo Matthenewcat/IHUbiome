@@ -30,7 +30,7 @@ NCBI's ANI check often reports a nearest-neighbor mismatch for a genuine type st
 
 ## Baseline used for "resolved by culturomics"
 
-`baseline/minimal_16s.fasta`, version `grokbiome-minimal-2026-12-06`, holds 17 public RefSeq 16S sequences listed in `baseline/SOURCES.tsv`. It is not SILVA and not GTDB. *Prevotella copri* was requested for that set and dropped because no RefSeq 16S title passed the organism-and-length filter. The *Bifidobacterium longum* record returned by the filter is subsp. *suillum* NR_145535, not the human type strain. Pass `--baseline` with SILVA or GTDB SSU for a real estimate. The percentage moves when the baseline changes.
+`baseline/minimal_16s.fasta`, version `ihubiome-minimal-2026-12-06`, holds 17 public RefSeq 16S sequences listed in `baseline/SOURCES.tsv`. It is not SILVA and not GTDB. *Prevotella copri* was requested for that set and dropped because no RefSeq 16S title passed the organism-and-length filter. The *Bifidobacterium longum* record returned by the filter is subsp. *suillum* NR_145535, not the human type strain. Pass `--baseline` with SILVA or GTDB SSU for a real estimate. The percentage moves when the baseline changes.
 
 ## IJSEM Validation Lists and Notification Lists
 

@@ -7,7 +7,7 @@ dist/
 build/
 .venv/
 data/genomes/
-src/grokbiome/data/genomes/
+src/ihubiome/data/genomes/
 .cache/
 benchmarks/cache/
 benchmarks/work/

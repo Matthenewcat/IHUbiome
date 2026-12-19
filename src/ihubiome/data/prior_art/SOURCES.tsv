@@ -1,0 +1,7 @@
+name	accession	retrieved	source	note
+Megasphaera hexanoica 16S	KX021300.1	2026-12-19	NCBI nuccore	Soumission 2016-04-06 ; ENA first_public 2016-06-08. Article Biotechnol Biofuels 2016 DOI 10.1186/s13068-016-0549-3. Validation IJSEM 2017.
+Caecibacter massiliensis 16S	LT576402.1	2026-12-19	NCBI nuccore / ENA	first_public 2016-05-26. Identité 16S 99,80 % contre KX021300 avec l'aligneur du paquet.
+Escherichia coli 16S	NR_114042.1	2026-12-19	NCBI RefSeq	Témoin éloigné déjà présent dans la baseline minimale.
+Synthetic non-type clone	SYNENV0001.1	2026-12-19	fixture	Séquence KX021300, métadonnée type_strain=false, pour prouver l'absence de filtre souches types.
+Synthetic unpublished deposit	SYNUNPUB01.1	2026-12-19	fixture	Nom fictif non validé IJSEM, dépôt KCCM 99999.
+Synthetic assemblies	GCA_SYNHEX.1;GCA_SYNOTH.1	2026-12-19	fixture	Génomes synthétiques pour les tests ANI hors ligne.

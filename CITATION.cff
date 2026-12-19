@@ -1,22 +1,26 @@
 cff-version: 1.2.0
-title: "grokbiome"
+title: "IHUbiome: microbiome annotation with an IHU culturomics reference"
 message: "If you use this software, please cite it as below."
 type: software
 authors:
   - family-names: Million
     given-names: Matthieu
+    name-suffix: MD, PhD
     orcid: "https://orcid.org/0000-0002-5556-6947"
-    affiliation: "IHU Méditerranée Infection, Marseille, France"
+    affiliation: "IHU Méditerranée Infection, Aix-Marseille Université, Marseille, France"
+    role:
+      - "PU-PH Infectious Diseases"
 repository-code: "https://github.com/Matthenewcat/grokbiome"
-version: 0.0.0
-date-released: 2026-12-06
 license: CC-BY-NC-ND-4.0
+version: 0.1.0
+date-released: 2026-12-06
 keywords:
   - microbiome
   - culturomics
-  - 16S
-  - metagenomics
+  - grok
 abstract: >-
-  grokbiome annotates microbiome profiles with a sourced culturomics reference
-  and optional narrative explanations from the Grok API. Counts and percentages
-  are computed by the code.
+  IHUbiome annotates taxonomic profiles and estimates the fraction of 16S reads,
+  shotgun reads, and MAGs that are assigned only after genomes and type-strain
+  sequences from the IHU Méditerranée Infection culturomics collection are added
+  to a baseline reference. Numeric results are deterministic. An optional xAI
+  Grok narrative explains them and does not calculate them.

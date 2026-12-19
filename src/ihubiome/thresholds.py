@@ -15,6 +15,10 @@ GENUS_16S_IDENTITY = 0.945
 
 # Species boundary used for genomes and MAGs (Jain et al. 2018; GTDB practice).
 SPECIES_ANI = 0.95
+# Gray zone reported by the IHUbiome prior-art gate. A value here is never auto-accepted.
+ANI_GRAY_ZONE = 0.94
+# 16S hits between SPECIES_16S_IDENTITY and this bound, without a genome, stay in manual review.
+SPECIES_16S_BORDERLINE_HIGH = 0.99
 MAG_MIN_ALIGNED_FRACTION = 0.50
 
 # Two species calls within this absolute identity are treated as a tie.

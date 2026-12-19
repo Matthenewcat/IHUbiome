@@ -3,13 +3,13 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "grokbiome"
-version = "0.0.0"
-description = "Annotate microbiome profiles with an IHU culturomics reference and optional Grok narratives."
+name = "ihubiome"
+version = "0.1.0"
+description = "IHUbiome: annotate microbiome profiles with an IHU culturomics reference and optional Grok narratives."
 readme = "README.md"
 requires-python = ">=3.11"
-authors = [{name = "Matthieu Million"}]
 license = "CC-BY-NC-ND-4.0"
+authors = [{name = "Matthieu Million"}]
 keywords = ["microbiome", "culturomics", "16S", "metagenomics", "grok"]
 classifiers = [
   "Development Status :: 4 - Beta",
@@ -23,8 +23,9 @@ demo = ["streamlit>=1.33"]
 dev = ["pytest>=8", "ruff>=0.6"]
 
 [project.scripts]
-grokbiome = "grokbiome.cli:main"
-microbiome-annotate = "grokbiome.cli:main"
+ihubiome = "ihubiome.cli:main"
+grokbiome = "ihubiome.cli:main"
+microbiome-annotate = "ihubiome.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/Matthenewcat/grokbiome"
@@ -33,7 +34,8 @@ Homepage = "https://github.com/Matthenewcat/grokbiome"
 where = ["src"]
 
 [tool.setuptools.package-data]
-grokbiome = ["py.typed", "data/**/*"]
+ihubiome = ["py.typed", "data/**/*"]
+grokbiome = []
 
 [tool.ruff]
 line-length = 100

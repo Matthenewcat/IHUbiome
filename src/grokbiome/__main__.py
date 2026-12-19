@@ -1,4 +1,4 @@
-from grokbiome.cli import main
+from ihubiome.cli import main
 
 if __name__ == "__main__":
     main()

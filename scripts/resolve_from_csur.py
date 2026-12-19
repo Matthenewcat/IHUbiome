@@ -27,11 +27,11 @@ TEAMS = ROOT / "data" / "teams"
 SPECIES = TEAMS / "culturomics_species_by_team.tsv"
 VERIFY = TEAMS / "species_verification.tsv"
 CHANGELOG = TEAMS / "VERIFICATION_CHANGELOG.tsv"
-LIB = ROOT / "src" / "grokbiome" / "data" / "culturomics" / "species.jsonl"
+LIB = ROOT / "src" / "ihubiome" / "data" / "culturomics" / "species.jsonl"
 CSUR_DIR = TEAMS / ".cache" / "csur"
 CUTOFF = "2011-12-02"
 ACC_RE = re.compile(r"^[A-Z]{1,2}\d{5,8}$")
-UA = {"User-Agent": "grokbiome/0.1 (CSUR catalogue; https://github.com/Matthenewcat/grokbiome)"}
+UA = {"User-Agent": "ihubiome/0.1 (CSUR catalogue; mailto:noreply@cursor.com)"}
 CSUR_FIELDS = [
     "csur_url", "csur_sku", "csur_strain", "csur_type_strain", "csur_16s",
     "csur_genome", "csur_source", "csur_country", "csur_reference", "csur_other_collections",

@@ -37,14 +37,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from grokbiome.names import genus_of, name_keys  # noqa: E402
-from grokbiome.qc import poor_quality_reasons  # noqa: E402
+from ihubiome.names import genus_of, name_keys  # noqa: E402
+from ihubiome.qc import poor_quality_reasons  # noqa: E402
 
 RETRIEVED = date.today().isoformat()
-CACHE = Path(os.environ.get("GROKBIOME_HTTP_CACHE", "/tmp/grokbiome-cache"))
+CACHE = Path(os.environ.get("IHUBIOME_HTTP_CACHE", "/tmp/ihubiome-cache"))
 EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils"
 DATASETS = "https://api.ncbi.nlm.nih.gov/datasets/v2/genome/dataset_report"
-UA = {"User-Agent": "grokbiome/0.1 (public metadata refresh; NCBI E-utilities)"}
+UA = {"User-Agent": "ihubiome/0.1 (public metadata refresh; NCBI E-utilities)"}
 ACC_RE = re.compile(r"^(?:[A-Z]{1,3}_?\d{5,8}|[A-Z]{4,6}\d{8,})$")
 ASSEMBLY_RE = re.compile(r"^GC[AF]_\d+\.\d+$")
 
@@ -376,7 +376,7 @@ def http_bytes(
 
 
 def eutils(tool: str, params: dict[str, str]) -> bytes:
-    query = urllib.parse.urlencode({**params, "tool": "grokbiome"})
+    query = urllib.parse.urlencode({**params, "tool": "ihubiome"})
     return http_bytes(f"{EUTILS}/{tool}.fcgi?{query}")
 
 
@@ -1370,7 +1370,7 @@ def build(seed_path: Path, out_dir: Path, limit: int | None, skip_rna: bool, ski
             if not sequence:
                 continue
             handle.write(
-                f">{item['accession']}|{item['name']}|taxid:{item.get('taxid') or 'NA'}|baseline:grokbiome-minimal-{RETRIEVED}\n"
+                f">{item['accession']}|{item['name']}|taxid:{item.get('taxid') or 'NA'}|baseline:ihubiome-minimal-{RETRIEVED}\n"
             )
             for start in range(0, len(sequence), 80):
                 handle.write(sequence[start : start + 80] + "\n")
@@ -1428,7 +1428,7 @@ def build(seed_path: Path, out_dir: Path, limit: int | None, skip_rna: bool, ski
         "n_curator_status_unverified": sum(1 for record in records if record.get("curator_lpsn_status_raw")),
         "n_poor_quality_genomes": len(poor),
         "n_no_public_genome": len(missing_genome),
-        "baseline_name": f"grokbiome-minimal-{RETRIEVED}",
+        "baseline_name": f"ihubiome-minimal-{RETRIEVED}",
         "baseline_n_sequences": sum(1 for item in baseline if item["accession"] in baseline_fasta),
         "baseline_note": "Minimal demonstration baseline of public RefSeq 16S sequences. Not SILVA and not GTDB.",
         "lpsn_bulk": "not run; LPSN_API_TOKEN was not used. Spotlight pages were read individually.",
@@ -1442,7 +1442,7 @@ def build(seed_path: Path, out_dir: Path, limit: int | None, skip_rna: bool, ski
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=Path, required=True)
-    parser.add_argument("--out", type=Path, default=ROOT / "src" / "grokbiome" / "data")
+    parser.add_argument("--out", type=Path, default=ROOT / "src" / "ihubiome" / "data")
     parser.add_argument("--limit", type=int, default=None, help="Debug: first N seed rows, plus all additions")
     parser.add_argument("--skip-rna", action="store_true")
     parser.add_argument("--skip-baseline", action="store_true")
