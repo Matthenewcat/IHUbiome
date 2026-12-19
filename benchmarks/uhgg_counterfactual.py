@@ -24,7 +24,7 @@ MAGS = WORK / "replacement_mags"
 SYLPH = "/tmp/tools/sylph"
 READS = ROOT / "benchmarks" / "cache" / "reads" / "sub"
 RESULTS = ROOT / "benchmarks" / "results"
-UA = "grokbiome/0.1"
+UA = "ihubiome/0.1"
 
 
 def binomial(label: str) -> str | None:
@@ -38,7 +38,7 @@ def binomial(label: str) -> str | None:
 
 def library_names() -> set[str]:
     keys: set[str] = set()
-    path = ROOT / "src" / "grokbiome" / "data" / "culturomics" / "species.jsonl"
+    path = ROOT / "src" / "ihubiome" / "data" / "culturomics" / "species.jsonl"
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue

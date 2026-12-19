@@ -31,9 +31,9 @@ CACHE = OUT / ".cache"
 INDEX_PATH = OUT / "ijsem_validation_index.tsv"
 MANIFEST_PATH = OUT / "ijsem_lists_manifest.tsv"
 STATUS_PATH = OUT / "species_validation_status.tsv"
-SPECIES_PATH = ROOT / "src" / "grokbiome" / "data" / "culturomics" / "species.jsonl"
+SPECIES_PATH = ROOT / "src" / "ihubiome" / "data" / "culturomics" / "species.jsonl"
 
-UA = "grokbiome/0.1 (IJSEM validation harvest; https://github.com/Matthenewcat/grokbiome)"
+UA = "ihubiome/0.1 (IJSEM validation harvest; mailto:noreply@cursor.com)"
 RETRIEVED = "2026-12-06"
 
 TITLE_OK = re.compile(

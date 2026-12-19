@@ -21,5 +21,5 @@ jobs:
         run: ruff check src tests scripts
       - name: Test
         env:
-          GROKBIOME_OFFLINE: "1"
+          IHUBIOME_OFFLINE: "1"
         run: pytest

@@ -1,16 +1,16 @@
-from grokbiome.align import sequence_identity
-from grokbiome.classify16s import (
+from ihubiome.align import sequence_identity
+from ihubiome.classify16s import (
     Reference16S,
     assign_within_top_window,
     classify_sequences,
     detect_platform,
     em_assign_identities,
 )
-from grokbiome.mags import GenomeSketch, MagRecord, resolve_mags
-from grokbiome.parsers import SequenceRecord
-from grokbiome.resolve16s import resolve_16s
-from grokbiome.shotgun import GenomeRef, resolve_shotgun
-from grokbiome.thresholds import ILLUMINA, NANOPORE_R10
+from ihubiome.mags import GenomeSketch, MagRecord, resolve_mags
+from ihubiome.parsers import SequenceRecord
+from ihubiome.resolve16s import resolve_16s
+from ihubiome.shotgun import GenomeRef, resolve_shotgun
+from ihubiome.thresholds import ILLUMINA, NANOPORE_R10
 
 BASE = ("ACGTACGTACGTACGT" * 8 + "AAAAACCCCCGGGGGTTTTT") * 8
 CULT = ("TGCATGCATGCATGCA" * 8 + "CCCCCGGGGGTTTTTAAAAA") * 8
@@ -85,7 +85,7 @@ def test_nanopore_platform_and_noisy_read():
 def test_shotgun_length_normalization_and_resolved_reads():
     baseline = [GenomeRef("eco", BASE * 2, "Escherichia coli", "baseline", len(BASE) * 2, frozenset())]
     # Rebuild kmers via the loader path by constructing properly.
-    from grokbiome.align import kmers_of
+    from ihubiome.align import kmers_of
 
     baseline = [
         GenomeRef("eco", BASE * 2, "Escherichia coli", "baseline", len(BASE) * 2, frozenset(kmers_of(BASE * 2)))

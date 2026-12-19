@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "src" / "grokbiome" / "data"
+DATA = ROOT / "src" / "ihubiome" / "data"
 SPECIES = DATA / "culturomics" / "species.jsonl"
 ACC = re.compile(r"^(?:[A-Z]{1,3}_?\d{5,8}|[A-Z]{4,6}\d{8,})$")
 ASSEMBLY = re.compile(r"^GC[AF]_\d+\.\d+$")

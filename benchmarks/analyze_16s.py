@@ -9,17 +9,17 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from grokbiome.classify16s import region_name
-from grokbiome.culturomics import load_library
-from grokbiome.names import binomial, genus_of, name_keys
-from grokbiome.thresholds import ChemistryThresholds, chemistry_thresholds
+from ihubiome.classify16s import region_name
+from ihubiome.culturomics import load_library
+from ihubiome.names import binomial, genus_of, name_keys
+from ihubiome.thresholds import ChemistryThresholds, chemistry_thresholds
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "benchmarks" / "cache"
 WORK = CACHE / "work"
 RESULTS = ROOT / "benchmarks" / "results"
 SILVA = WORK / "silva_138.2_nr99.fasta"
-CULT = ROOT / "src" / "grokbiome" / "data" / "culturomics" / "type_16s.fasta"
+CULT = ROOT / "src" / "ihubiome" / "data" / "culturomics" / "type_16s.fasta"
 COMBINED = WORK / "silva_plus_culturomics_16s.fasta"
 META = WORK / "ref16s_meta.json"
 

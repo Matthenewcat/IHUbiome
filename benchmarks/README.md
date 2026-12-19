@@ -28,9 +28,9 @@ SRR16329004 was dropped. Two attempts to stream it from ENA ended with `curl: (1
 
 ## Baselines
 
-**16S.** SILVA 138.2 SSURef NR99 (`SILVA_138.2_SSURef_NR99_tax_silva.fasta.gz`, 201,107,829 bytes from `ftp.arb-silva.de`). The whole NR99 file was used, including non-bacterial SSU records. Culturomics sequences are the bundled type-strain 16S genes (`src/grokbiome/data/culturomics/type_16s.fasta`).
+**16S.** SILVA 138.2 SSURef NR99 (`SILVA_138.2_SSURef_NR99_tax_silva.fasta.gz`, 201,107,829 bytes from `ftp.arb-silva.de`). The whole NR99 file was used, including non-bacterial SSU records. Culturomics sequences are the bundled type-strain 16S genes (`src/ihubiome/data/culturomics/type_16s.fasta`).
 
-**Shotgun.** The sylph GTDB-R220 database is about 13 GB and sylph's own documentation asks for about 15 GB of RAM to profile it. This machine has 16 GB of RAM, so that database was not loaded. The baseline that was mapped is 17 RefSeq assemblies, one per species in `src/grokbiome/data/baseline/SOURCES.tsv`, listed in `benchmarks/baseline_genome_names.json`. The *Bifidobacterium longum* assembly NCBI returned for that table's taxid is subsp. *suillum* (GCF_017132755.1). This is not a full GTDB representative set. Reads from gut species outside these 17 can look unclassified and then match a culturomics genome, so the shotgun "resolved" percentages are higher than they would be against all of GTDB.
+**Shotgun.** The sylph GTDB-R220 database is about 13 GB and sylph's own documentation asks for about 15 GB of RAM to profile it. This machine has 16 GB of RAM, so that database was not loaded. The baseline that was mapped is 17 RefSeq assemblies, one per species in `src/ihubiome/data/baseline/SOURCES.tsv`, listed in `benchmarks/baseline_genome_names.json`. The *Bifidobacterium longum* assembly NCBI returned for that table's taxid is subsp. *suillum* (GCF_017132755.1). This is not a full GTDB representative set. Reads from gut species outside these 17 can look unclassified and then match a culturomics genome, so the shotgun "resolved" percentages are higher than they would be against all of GTDB.
 
 Culturomics genomes: 380 assemblies downloaded from the NCBI paths stored on the library (384 library genomes; 4 had no FTP path). Placed reads use minimap2 identity ≥ 95% and at least 50 bp aligned (Illumina) or 200 bp (Nanopore).
 
@@ -114,6 +114,6 @@ metaFlye on SRR16328990 (2,000,001,816 bp) reached 12,186,088 kB RSS in the disj
 
 ## Bugs fixed while running this
 
-- `grokbiome.mags._best` kept the single highest ANI even when that hit failed the aligned-fraction cutoff, and then discarded it, hiding a lower-ANI hit that passed both cutoffs. Passing hits are now preferred. The MAG numbers above come from fastANI, not from that function.
+- `ihubiome.mags._best` kept the single highest ANI even when that hit failed the aligned-fraction cutoff, and then discarded it, hiding a lower-ANI hit that passed both cutoffs. Passing hits are now preferred. The MAG numbers above come from fastANI, not from that function.
 - The first 16S launch called `/usr/bin/time`, which is not installed. Peak RSS is read from `/proc/<pid>/status` instead. The numbers above are from the rerun.
 - Shotgun mapping of SRR16329002 was started once while that FASTQ was still being written. That process was killed and the run was mapped again after the file had reached 2 Gbp. The JSON for SRR16329002 is the second run.

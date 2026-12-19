@@ -2,11 +2,11 @@
 
 from __future__ import annotations
 
-from grokbiome.culturomics import CulturomicsLibrary
-from grokbiome.grok import explain
-from grokbiome.names import binomial
-from grokbiome.parsers import TaxonCount
-from grokbiome.traits import trait_view
+from ihubiome.culturomics import CulturomicsLibrary
+from ihubiome.grok import explain
+from ihubiome.names import binomial
+from ihubiome.parsers import TaxonCount
+from ihubiome.traits import trait_view
 
 
 def _lookup(library: CulturomicsLibrary, traits: dict[str, dict]):

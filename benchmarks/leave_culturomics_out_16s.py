@@ -19,9 +19,9 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
-from grokbiome.classify16s import assign_within_top_window
-from grokbiome.names import genus_of, name_keys  # name_keys still used when scoring reads
-from grokbiome.thresholds import (
+from ihubiome.classify16s import assign_within_top_window
+from ihubiome.names import genus_of, name_keys  # name_keys still used when scoring reads
+from ihubiome.thresholds import (
     NANOPORE_R9_TOLERANT,
     RELATIVE_IDENTITY_WINDOW,
     chemistry_thresholds,
@@ -64,7 +64,7 @@ def load_library() -> tuple[set[str], set[str], set[str], dict[str, str]]:
     strains: set[str] = set()
     accessions: set[str] = set()
     genus_of_species: dict[str, str] = {}
-    path = ROOT / "src" / "grokbiome" / "data" / "culturomics" / "species.jsonl"
+    path = ROOT / "src" / "ihubiome" / "data" / "culturomics" / "species.jsonl"
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue

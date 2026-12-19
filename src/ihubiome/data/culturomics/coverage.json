@@ -16,7 +16,7 @@
   "n_curator_status_unverified": 568,
   "n_poor_quality_genomes": 103,
   "n_no_public_genome": 188,
-  "baseline_name": "grokbiome-minimal-2026-12-06",
+  "baseline_name": "ihubiome-minimal-2026-12-06",
   "baseline_n_sequences": 17,
   "baseline_note": "Minimal demonstration baseline of public RefSeq 16S sequences. Not SILVA and not GTDB.",
   "lpsn_bulk": "not run; LPSN_API_TOKEN was not used. Spotlight pages were read individually.",

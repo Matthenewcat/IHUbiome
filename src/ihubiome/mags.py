@@ -14,7 +14,7 @@ import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from grokbiome.align import clean_sequence
+from ihubiome.align import clean_sequence
 
 
 @dataclass(frozen=True)

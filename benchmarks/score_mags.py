@@ -21,7 +21,7 @@ RUNS = ["SRR14860069", "SRR14860070", "SRR14860071", "SRR14860074", "SRR14860174
 
 def cult_names() -> dict[str, str]:
     names = {}
-    path = ROOT / "src" / "grokbiome" / "data" / "culturomics" / "species.jsonl"
+    path = ROOT / "src" / "ihubiome" / "data" / "culturomics" / "species.jsonl"
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue

@@ -8,23 +8,35 @@ import json
 import sys
 from pathlib import Path
 
-from grokbiome import __version__
-from grokbiome.annotate import annotate_profile
-from grokbiome.classify16s import Reference16S
-from grokbiome.culturomics import load_library
-from grokbiome.mags import GenomeSketch, apply_quality_table, load_mag_dir, resolve_mags
-from grokbiome.parsers import read_asv_table, read_fasta, read_fastq, read_profile
-from grokbiome.qc import QcThresholds, poor_quality_reasons
-from grokbiome.report import write_reports
-from grokbiome.resolve16s import resolve_16s
-from grokbiome.shotgun import load_genome_dir, resolve_assignment_tables, resolve_shotgun
-from grokbiome.traits import load_traits
+from ihubiome import __version__
+from ihubiome.annotate import annotate_profile
+from ihubiome.classify16s import Reference16S
+from ihubiome.culturomics import load_library
+from ihubiome.mags import GenomeSketch, apply_quality_table, load_mag_dir, resolve_mags
+from ihubiome.parsers import read_asv_table, read_fasta, read_fastq, read_profile
+from ihubiome.qc import QcThresholds, poor_quality_reasons
+from ihubiome.report import write_reports
+from ihubiome.resolve16s import resolve_16s
+from ihubiome.shotgun import load_genome_dir, resolve_assignment_tables, resolve_shotgun
+from ihubiome.species_proposal import (
+    ProposalGateError,
+    accept_proposal,
+    create_proposal,
+    default_store,
+    load_proposal,
+    proposal_report_fr,
+    resolve_16s_query,
+    resolve_genome,
+    run_proposal_checks,
+    save_proposal,
+)
+from ihubiome.traits import load_traits
 
 DATA = Path(__file__).resolve().parent / "data"
 
 
 def _sequences_with_counts(fasta: Path, table: Path | None, sample: str | None):
-    from grokbiome.parsers import SequenceRecord
+    from ihubiome.parsers import SequenceRecord
 
     records = read_fastq(fasta) if fasta.suffix.lower() in {".fastq", ".fq"} else read_fasta(fasta)
     if table is None:
@@ -50,8 +62,8 @@ def _baseline_meta() -> tuple[str, str]:
     coverage = DATA / "culturomics" / "coverage.json"
     if coverage.exists():
         payload = json.loads(coverage.read_text())
-        return payload.get("baseline_name", "grokbiome-minimal"), payload.get("retrieved", "unknown")
-    return "grokbiome-minimal", "unknown"
+        return payload.get("baseline_name", "ihubiome-minimal"), payload.get("retrieved", "unknown")
+    return "ihubiome-minimal", "unknown"
 
 
 def cmd_annotate(args: argparse.Namespace) -> None:
@@ -83,7 +95,7 @@ def cmd_resolve_16s(args: argparse.Namespace) -> None:
     result["input_type"] = "16s"
     result["disclaimer"] = "This report is not for clinical decision-making."
     if not args.no_narrative:
-        from grokbiome.grok import explain
+        from ihubiome.grok import explain
 
         result["narrative"] = explain(result, lambda name: {"name": name}, offline=args.offline, model=args.model)
     write_reports(result, args.out)
@@ -110,7 +122,7 @@ def cmd_resolve_shotgun(args: argparse.Namespace) -> None:
     result["input_type"] = "shotgun"
     result["disclaimer"] = "This report is not for clinical decision-making."
     if not args.no_narrative:
-        from grokbiome.grok import explain
+        from ihubiome.grok import explain
 
         result["narrative"] = explain(result, lambda name: {"name": name}, offline=args.offline, model=args.model)
     write_reports(result, args.out)
@@ -144,7 +156,7 @@ def cmd_resolve_mags(args: argparse.Namespace) -> None:
     result["input_type"] = "mags"
     result["disclaimer"] = "This report is not for clinical decision-making."
     if not args.no_narrative:
-        from grokbiome.grok import explain
+        from ihubiome.grok import explain
 
         result["narrative"] = explain(result, lambda name: {"name": name}, offline=args.offline, model=args.model)
     write_reports(result, args.out)
@@ -177,12 +189,68 @@ def cmd_qc(args: argparse.Namespace) -> None:
         args.out.write_text(json.dumps({"n_genomes": len(rows), "n_poor": len(poor), "poor": poor}, indent=2) + "\n")
 
 
+def cmd_propose_species(args: argparse.Namespace) -> None:
+    store = default_store(args.store)
+    sequence, accession = resolve_16s_query(
+        sequence=args.sequence,
+        fasta_path=args.sixteen_s,
+        accession=args.accession,
+        offline=args.offline,
+    )
+    genome = resolve_genome(fasta_path=args.genome)
+    proposal = create_proposal(
+        args.name,
+        sequence_16s=sequence,
+        query_accession=accession,
+        genome=genome,
+        assembly_accession=args.assembly,
+        store=store,
+    )
+    run_proposal_checks(
+        proposal,
+        offline=args.offline,
+        nt_fasta=args.nt_fasta,
+        assemblies_dir=args.assemblies_dir,
+        store=store,
+    )
+    gate_error = None
+    if args.accept:
+        try:
+            accept_proposal(proposal, store)
+        except ProposalGateError as exc:
+            gate_error = exc
+    report = proposal_report_fr(proposal)
+    args.out.write_text(report)
+    json_path = args.out.with_suffix(".json")
+    json_path.write_text(json.dumps(proposal.to_dict(), indent=2, ensure_ascii=False) + "\n")
+    print(report)
+    print(f"wrote {args.out}")
+    if gate_error is not None:
+        print(str(gate_error), file=sys.stderr)
+        raise SystemExit(2) from gate_error
+
+
+def cmd_accept_species(args: argparse.Namespace) -> None:
+    store = default_store(args.store)
+    proposal = load_proposal(args.proposal_id, store)
+    try:
+        accept_proposal(proposal, store)
+    except ProposalGateError as exc:
+        print(str(exc), file=sys.stderr)
+        raise SystemExit(2) from exc
+    report = proposal_report_fr(proposal)
+    if args.out:
+        args.out.write_text(report)
+    print(report)
+    save_proposal(proposal, store)
+
+
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="grokbiome", description="Annotate microbiome profiles with a culturomics reference.")
-    parser.add_argument("--version", action="version", version=f"grokbiome {__version__}")
+    parser = argparse.ArgumentParser(prog="ihubiome", description="IHUbiome: annotate microbiome profiles with a culturomics reference.")
+    parser.add_argument("--version", action="version", version=f"IHUbiome {__version__}")
     shared = argparse.ArgumentParser(add_help=False)
-    shared.add_argument("--offline", action="store_true", help="Do not call the Grok API")
-    shared.add_argument("--model", default=None, help="Grok model name (default grok-4.7 or GROKBIOME_MODEL)")
+    shared.add_argument("--offline", action="store_true", help="Do not call external APIs (Grok, BLAST nt, Europe PMC)")
+    shared.add_argument("--model", default=None, help="Grok model name (default grok-4.7 or IHUBIOME_MODEL)")
     sub = parser.add_subparsers(dest="command", required=True)
 
     annotate = sub.add_parser("annotate", parents=[shared], help="Annotate a taxonomic profile")
@@ -237,6 +305,30 @@ def build_parser() -> argparse.ArgumentParser:
     qc.add_argument("--min-n50", type=int, default=10_000)
     qc.add_argument("--out", type=Path)
     qc.set_defaults(func=cmd_qc)
+
+    propose = sub.add_parser(
+        "propose-species",
+        parents=[shared],
+        help="Contrôle d'antériorité IHUbiome avant d'accepter une nouvelle espèce",
+    )
+    propose.add_argument("--name", required=True, help="Nom d'espèce proposé")
+    propose.add_argument("--16s", dest="sixteen_s", type=Path, help="FASTA 16S")
+    propose.add_argument("--sequence", default=None, help="Séquence 16S brute")
+    propose.add_argument("--accession", default=None, help="Accession INSDC 16S")
+    propose.add_argument("--genome", type=Path, help="FASTA du génome ou de l'assemblage")
+    propose.add_argument("--assembly", default=None, help="Accession d'assemblage, informative")
+    propose.add_argument("--nt-fasta", type=Path, help="Copie locale de GenBank/ENA nt")
+    propose.add_argument("--assemblies-dir", type=Path, help="Répertoire d'assemblages NCBI/GTDB")
+    propose.add_argument("--store", type=Path, help="Dossier des fiches de proposition")
+    propose.add_argument("--out", type=Path, required=True)
+    propose.add_argument("--accept", action="store_true", help="Accepter seulement si les contrôles sont au vert")
+    propose.set_defaults(func=cmd_propose_species)
+
+    accept = sub.add_parser("accept-species", help="Accepter une proposition déjà contrôlée")
+    accept.add_argument("--proposal-id", required=True)
+    accept.add_argument("--store", type=Path)
+    accept.add_argument("--out", type=Path)
+    accept.set_defaults(func=cmd_accept_species)
     return parser
 
 

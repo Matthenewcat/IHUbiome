@@ -57,7 +57,7 @@ def split_illumina(src: Path, r1: Path, r2: Path) -> None:
 
 def cult_names() -> dict[str, str]:
     names: dict[str, str] = {}
-    path = ROOT / "src" / "grokbiome" / "data" / "culturomics" / "species.jsonl"
+    path = ROOT / "src" / "ihubiome" / "data" / "culturomics" / "species.jsonl"
     for line in path.read_text(encoding="utf-8").splitlines():
         if not line.strip():
             continue

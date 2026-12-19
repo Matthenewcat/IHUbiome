@@ -1,0 +1,29 @@
+{
+  "snapshot": "ihubiome-assemblies-demo-2026-12-19",
+  "scope": "ncbi_assemblies_and_gtdb_including_unpublished",
+  "ijsem_only": false,
+  "note": "Assemblages synthétiques de test. Un contrôle réel doit comparer le génome à NCBI Assemblies et GTDB, y compris les espèces non encore validées IJSEM.",
+  "records": {
+    "GCA_SYNHEX.1": {
+      "assembly_accession": "GCA_SYNHEX.1",
+      "species": "Megasphaera hexanoica",
+      "strain": "MH (= KCCM 43214)",
+      "ijsem_validated": false,
+      "named_or_deposited": true,
+      "source": "NCBI Assemblies / GTDB fixture",
+      "filename": "GCA_SYNHEX.1.fna",
+      "synthetic_fixture": true,
+      "note": "Fixture : génome d'une espèce encore non validée IJSEM dans ce scénario de test."
+    },
+    "GCA_SYNOTH.1": {
+      "assembly_accession": "GCA_SYNOTH.1",
+      "species": "Escherichia coli",
+      "strain": "NBRC 102203",
+      "ijsem_validated": true,
+      "named_or_deposited": true,
+      "source": "NCBI Assemblies fixture",
+      "filename": "GCA_SYNOTH.1.fna",
+      "synthetic_fixture": true
+    }
+  }
+}

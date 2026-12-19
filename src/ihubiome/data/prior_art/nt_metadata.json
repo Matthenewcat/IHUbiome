@@ -1,0 +1,80 @@
+{
+  "snapshot": "ihubiome-nt-demo-2026-12-19",
+  "scope": "insdc_nt_all_records",
+  "type_strains_only": false,
+  "lpsn_or_ijsem_only": false,
+  "note": "Petit extrait de démonstration. Le contrôle d'antériorité d'IHUbiome doit porter sur tout GenBank / ENA nt, y compris les souches non types et les noms non encore validés IJSEM. Les enregistrements SYN* sont des fixtures synthétiques de test, sauf SYNENV0001 dont la séquence reprend KX021300 pour prouver qu'un clone non type reste visible.",
+  "retrieved": "2026-12-19",
+  "records": {
+    "KX021300.1": {
+      "accession": "KX021300.1",
+      "species": "Megasphaera hexanoica",
+      "strain": "MH (= KCCM 43214 = JCM 31403 = KFCC 11466P)",
+      "type_strain": true,
+      "named_or_deposited": true,
+      "ijsem_validated": true,
+      "ijsem_note": "Validé IJSEM en 2017 (Jeon et al.). Au moment du dépôt 16S en 2016, le nom n'était pas encore validement publié.",
+      "submission_date": "2016-04-06",
+      "public_release_date": "2016-06-08",
+      "source": "GenBank nt",
+      "budapest_ida": ["KCCM", "JCM", "KFCC"],
+      "title": "Megasphaera hexanoica strain MH 16S ribosomal RNA gene, partial sequence"
+    },
+    "LT576402.1": {
+      "accession": "LT576402.1",
+      "species": "Caecibacter massiliensis",
+      "strain": "Marseille-P2974",
+      "type_strain": true,
+      "named_or_deposited": true,
+      "ijsem_validated": false,
+      "ijsem_note": "Effectivement publié, non validé IJSEM dans les listes parsées du dépôt.",
+      "submission_date": "2016-05-26",
+      "public_release_date": "2016-05-26",
+      "source": "ENA / GenBank nt",
+      "budapest_ida": ["CSUR"],
+      "title": "Caecibacter massiliensis partial 16S rRNA gene, type strain Marseille-P2974T"
+    },
+    "NR_114042.1": {
+      "accession": "NR_114042.1",
+      "species": "Escherichia coli",
+      "strain": "NBRC 102203",
+      "type_strain": true,
+      "named_or_deposited": true,
+      "ijsem_validated": true,
+      "submission_date": "unknown",
+      "public_release_date": "unknown",
+      "source": "RefSeq / GenBank nt",
+      "budapest_ida": ["NBRC"],
+      "title": "Escherichia coli strain NBRC 102203 16S ribosomal RNA, partial sequence"
+    },
+    "SYNENV0001.1": {
+      "accession": "SYNENV0001.1",
+      "species": "Megasphaera hexanoica",
+      "strain": "clone ENV-MH-1",
+      "type_strain": false,
+      "named_or_deposited": true,
+      "ijsem_validated": true,
+      "submission_date": "2016-04-06",
+      "public_release_date": "2016-06-08",
+      "source": "GenBank nt (fixture clone non type)",
+      "budapest_ida": [],
+      "title": "Synthetic non-type nt clone carrying the public KX021300 sequence, used to prove the all-nt search is not type-strain filtered",
+      "synthetic_fixture": true
+    },
+    "SYNUNPUB01.1": {
+      "accession": "SYNUNPUB01.1",
+      "species": "Syntheticus priordepositus",
+      "strain": "KCCM 99999",
+      "type_strain": false,
+      "named_or_deposited": true,
+      "ijsem_validated": false,
+      "ijsem_note": "Nom et dépôt fictifs de test : souche nommée, déposée, non validée IJSEM.",
+      "submission_date": "2016-04-06",
+      "public_release_date": "2016-06-08",
+      "source": "GenBank nt (fixture synthétique)",
+      "budapest_ida": ["KCCM"],
+      "title": "Synthetic named deposit not validly published, used for the blocking 16S test",
+      "synthetic_fixture": true
+    }
+  }
+}

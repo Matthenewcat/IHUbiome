@@ -4,15 +4,15 @@ from __future__ import annotations
 
 from collections import defaultdict
 
-from grokbiome.classify16s import (
+from ihubiome.classify16s import (
     Placement,
     Reference16S,
     classify_sequences,
     detect_platform,
     region_name,
 )
-from grokbiome.parsers import SequenceRecord, mean_phred
-from grokbiome.thresholds import ChemistryThresholds, chemistry_thresholds
+from ihubiome.parsers import SequenceRecord, mean_phred
+from ihubiome.thresholds import ChemistryThresholds, chemistry_thresholds
 
 
 def _species_level(placement: Placement) -> bool:

@@ -29,7 +29,7 @@ from verify_species_articles import TEAM_SIGNALS, classify, ena_dates, journal_o
 
 TEAMS = ROOT / "data" / "teams"
 SPECIES_TSV = TEAMS / "culturomics_species_by_team.tsv"
-LIB = ROOT / "src" / "grokbiome" / "data" / "culturomics" / "species.jsonl"
+LIB = ROOT / "src" / "ihubiome" / "data" / "culturomics" / "species.jsonl"
 INDEX = ROOT / "data" / "validation_lists" / "ijsem_validation_index.tsv"
 CACHE = TEAMS / ".cache" / "verify"
 EXTRA = TEAMS / ".cache" / "author_extra"
@@ -37,7 +37,7 @@ MORE = TEAMS / ".cache" / "verify_more"
 XML_DIR = TEAMS / ".cache" / "fulltext"
 PMC_PATH = TEAMS / ".cache" / "pmc_ids.json"
 NCBI_DIR = TEAMS / ".cache" / "ncbi_16s"
-UA = {"User-Agent": "grokbiome/0.1 (species verification; https://github.com/Matthenewcat/grokbiome)"}
+UA = {"User-Agent": "ihubiome/0.1 (species verification; mailto:noreply@cursor.com)"}
 CUTOFF = "2011-12-02"
 ORDER = ["IHUMI", "CLAVEL", "WANG", "SOMMER", "HONDA", "FISCHBACH", "SEOUL", "BGI", "LAWLEY", "POYET", "LIU", "BAE", "KRIBB"]
 LABELS = {
@@ -240,7 +240,7 @@ def map_pmc(dois: list[str]) -> dict[str, str]:
     for start in range(0, len(missing), 100):
         chunk = missing[start : start + 100]
         url = (
-            "https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/?format=json&tool=grokbiome&email=grokbiome@example.com&ids="
+            "https://www.ncbi.nlm.nih.gov/pmc/utils/idconv/v1.0/?format=json&tool=ihubiome&email=noreply@cursor.com&ids="
             + urllib.parse.quote(",".join(chunk))
         )
         try:
@@ -464,7 +464,7 @@ def ncbi_one(name: str) -> dict:
     for query_name in queries:
         term = urllib.parse.quote(f'"{query_name}"[Title] AND (16S[Title] OR ribosomal[Title])')
         url = (
-            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nuccore&retmode=json&retmax=8&sort=pub+date&tool=grokbiome&email=grokbiome@example.com&term="
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=nuccore&retmode=json&retmax=8&sort=pub+date&tool=ihubiome&email=noreply@cursor.com&term="
             + term
         )
         try:
@@ -478,7 +478,7 @@ def ncbi_one(name: str) -> dict:
     records = []
     if ids:
         url = (
-            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nuccore&retmode=json&tool=grokbiome&email=grokbiome@example.com&id="
+            "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nuccore&retmode=json&tool=ihubiome&email=noreply@cursor.com&id="
             + ",".join(dict.fromkeys(ids))
         )
         try:
@@ -588,7 +588,7 @@ def genome_date(accession: str) -> str:
         return known[accession]
     term = urllib.parse.quote(f"{accession}[Assembly Accession]")
     url = (
-        "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=assembly&retmode=json&retmax=1&tool=grokbiome&email=grokbiome@example.com&term="
+        "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=assembly&retmode=json&retmax=1&tool=ihubiome&email=noreply@cursor.com&term="
         + term
     )
     try:
@@ -599,7 +599,7 @@ def genome_date(accession: str) -> str:
         time.sleep(0.34)
         summary = json.loads(
             _get(
-                "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=assembly&retmode=json&tool=grokbiome&email=grokbiome@example.com&id="
+                "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=assembly&retmode=json&tool=ihubiome&email=noreply@cursor.com&id="
                 + ids[0]
             )
         )

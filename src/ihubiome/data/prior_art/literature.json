@@ -1,0 +1,67 @@
+{
+  "note": "Réponses hors ligne pour les tests. En mode connecté, IHUbiome interroge Europe PMC et PubMed.",
+  "queries": {
+    "Megasphaera hexanoica": [
+      {
+        "source": "europepmc",
+        "pmid": null,
+        "doi": "10.1186/s13068-016-0549-3",
+        "title": "Production of medium-chain carboxylic acids by Megasphaera sp. MH with supplemental electron acceptors",
+        "journal": "Biotechnology for Biofuels",
+        "year": "2016",
+        "taxonomic": false,
+        "note": "Article non taxonomique citant Megasphaera sp. MH et l'accession 16S KX021300, avant la validation IJSEM de 2017."
+      },
+      {
+        "source": "europepmc",
+        "pmid": null,
+        "doi": "10.1099/ijsem.0.001888",
+        "title": "Megasphaera hexanoica sp. nov., a medium-chain carboxylic acid-producing bacterium isolated from a cow rumen",
+        "journal": "International Journal of Systematic and Evolutionary Microbiology",
+        "year": "2017",
+        "taxonomic": true
+      }
+    ],
+    "Syntheticus priordepositus": [
+      {
+        "source": "europepmc",
+        "pmid": null,
+        "doi": "10.0000/synthetic.priordepositus",
+        "title": "Synthetic non-taxonomic note on Syntheticus priordepositus strain KCCM 99999",
+        "journal": "Fixture Journal",
+        "year": "2016",
+        "taxonomic": false
+      }
+    ],
+    "Caecibacter massiliensis": [
+      {
+        "source": "europepmc",
+        "pmid": "28275437",
+        "doi": "10.1016/j.nmni.2016.11.021",
+        "title": "'Caecibacter massiliensis' gen. nov., sp. nov., isolated from human right colon",
+        "journal": "New Microbes and New Infections",
+        "year": "2017",
+        "taxonomic": true
+      }
+    ]
+  },
+  "patents": {
+    "Megasphaera hexanoica": [
+      {
+        "office": "KIPO / PCT",
+        "publication": "KR101745084B1",
+        "pct": "WO2016178513A1",
+        "title": "A method for producing hexanoic acid using Megasphaera hexanoica strain",
+        "deposit": "KFCC 11466P / KCCM 43214"
+      }
+    ],
+    "Syntheticus priordepositus": [
+      {
+        "office": "fixture",
+        "publication": "WO0000000A1",
+        "title": "Synthetic patent fixture for KCCM 99999",
+        "deposit": "KCCM 99999"
+      }
+    ]
+  }
+}

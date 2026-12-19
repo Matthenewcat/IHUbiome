@@ -1,11 +1,11 @@
 import json
 from pathlib import Path
 
-from grokbiome.annotate import annotate_profile
-from grokbiome.culturomics import load_library
-from grokbiome.grok import build_request, explain
-from grokbiome.parsers import read_profile
-from grokbiome.report import to_markdown
+from ihubiome.annotate import annotate_profile
+from ihubiome.culturomics import load_library
+from ihubiome.grok import build_request, explain
+from ihubiome.parsers import read_profile
+from ihubiome.report import to_markdown
 
 
 def _library(tmp_path: Path):

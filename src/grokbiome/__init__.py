@@ -1,31 +1,9 @@
-"""grokbiome: microbiome annotation with a culturomics reference and optional Grok narratives."""
+"""Compatibility shim. The package is now ``ihubiome`` (IHUbiome)."""
 
-__version__ = "0.0.0"
+from ihubiome import __version__ as __version__
 
 
 def __getattr__(name: str):
-    if name == "annotate_profile":
-        from grokbiome.annotate import annotate_profile
+    import ihubiome
 
-        return annotate_profile
-    if name == "load_library":
-        from grokbiome.culturomics import load_library
-
-        return load_library
-    if name == "CulturomicsLibrary":
-        from grokbiome.culturomics import CulturomicsLibrary
-
-        return CulturomicsLibrary
-    if name == "resolve_16s":
-        from grokbiome.resolve16s import resolve_16s
-
-        return resolve_16s
-    if name == "resolve_shotgun":
-        from grokbiome.shotgun import resolve_shotgun
-
-        return resolve_shotgun
-    if name == "resolve_mags":
-        from grokbiome.mags import resolve_mags
-
-        return resolve_mags
-    raise AttributeError(name)
+    return getattr(ihubiome, name)

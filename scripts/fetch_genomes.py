@@ -17,7 +17,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LIBRARY = ROOT / "src" / "grokbiome" / "data" / "culturomics" / "species.jsonl"
+LIBRARY = ROOT / "src" / "ihubiome" / "data" / "culturomics" / "species.jsonl"
 
 
 def main() -> None:
@@ -41,7 +41,7 @@ def main() -> None:
         destination = args.out / f"{accession}.fna.gz"
         if destination.exists():
             continue
-        request = urllib.request.Request(url, headers={"User-Agent": "grokbiome/0.1"})
+        request = urllib.request.Request(url, headers={"User-Agent": "ihubiome/0.1"})
         with urllib.request.urlopen(request, timeout=120) as response:
             destination.write_bytes(response.read())
         written += 1
