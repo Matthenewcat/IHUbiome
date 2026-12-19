@@ -144,6 +144,18 @@ Synonyms and basonyms are on every record that has them (`synonyms`, `basonym`).
 
 Details of the search, including papers that were seen and not added, are in `data/DATA_SOURCES.md`.
 
+## Team catalogue
+
+The dated team catalogue is `data/teams/culturomics_species_by_team.tsv` (`v63`, 2026-12-19). It has **1,042** active species rows: 705 `IHUMI` and 337 from comparative teams. Isolation categories: `Culturomique microbienne humaine` 861, `Diagnostic clinique` 85, `Indéterminé` 43, `Environnement / non humain` 25, `Culture ciblée` 10, `Co-culture amibienne` 9, `Culture Tiques` 9. `data/teams/species_verification.tsv` is the same table.
+
+Archived registries:
+
+- `data/teams/especes_volees.tsv` — 34 rows (33 confirmed stolen species and candidate *Nialla diattae*)
+- `data/teams/fausses_nouvelles_especes.tsv` — 26 false new species, including *Caecibacter massiliensis*
+- `data/teams/candidatus_non_cultivees.tsv` — 1 uncultured species, *Ca.* Nanopusillus phoceensis
+
+The annotation commands still use the 572-species library above.
+
 ## Python API
 
 ```python

@@ -89,3 +89,123 @@ def test_qc_tables_match_the_library():
         if row["total_length_bp"]:
             assert int(row["total_length_bp"]) > 100000
     assert all(row["poor_quality"] in {"True", "true", "1"} or row["reasons"] for row in poor_rows)
+
+
+TEAMS = ROOT / "data" / "teams"
+CATALOGUE_COLUMNS = [
+    "team",
+    "id_all",
+    "id_culturomics",
+    "culturomics_flag",
+    "species",
+    "type_strain",
+    "16S_accession",
+    "date_16S_deposit",
+    "date_source",
+    "genome_accession",
+    "validation_status",
+    "reference_doi",
+    "culturomics_justification",
+    "date_certain",
+    "doi_announcement",
+    "year_announcement",
+    "doi_full_description",
+    "year_full_description",
+    "doi_validation_list",
+    "year_validation_list",
+    "doi_other",
+    "first_article_date",
+    "article_title",
+    "article_journal",
+    "article_pmid",
+    "affiliation",
+    "article_16s_accession",
+    "ena_first_public",
+    "verification_status",
+    "verification_note",
+    "article_type_strain",
+    "accession_comparison",
+    "sample_source",
+    "whole_sample_cultured",
+    "lpsn_standing",
+    "csur_url",
+    "csur_sku",
+    "csur_strain",
+    "csur_type_strain",
+    "csur_16s",
+    "csur_genome",
+    "csur_source",
+    "csur_country",
+    "csur_reference",
+    "csur_other_collections",
+]
+ISOLATION_COUNTS = {
+    "Culturomique microbienne humaine": 861,
+    "Diagnostic clinique": 85,
+    "Indéterminé": 43,
+    "Environnement / non humain": 25,
+    "Culture ciblée": 10,
+    "Co-culture amibienne": 9,
+    "Culture Tiques": 9,
+}
+
+
+def _tsv(path: Path) -> tuple[list[str], list[dict[str, str]]]:
+    with path.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle, delimiter="\t")
+        return list(reader.fieldnames or []), list(reader)
+
+
+def test_v63_team_catalogue_and_registries():
+    columns, rows = _tsv(TEAMS / "culturomics_species_by_team.tsv")
+    verify_columns, verify_rows = _tsv(TEAMS / "species_verification.tsv")
+    assert columns == verify_columns
+    assert rows == verify_rows
+    assert all(column in columns for column in CATALOGUE_COLUMNS)
+    assert "categorie_isolement" in columns
+    assert len(rows) == 1042
+    assert sum(1 for row in rows if row["team"] == "IHUMI") == 705
+    assert sum(1 for row in rows if row["team"] != "IHUMI") == 337
+    isolation = {}
+    for row in rows:
+        isolation[row["categorie_isolement"]] = isolation.get(row["categorie_isolement"], 0) + 1
+        assert row["team"]
+        assert row["species"]
+        assert row["culturomics_flag"] in {"yes", "no", "ambiguous"}
+    assert isolation == ISOLATION_COUNTS
+    names = {row["species"] for row in rows}
+    assert "Caecibacter massiliensis" not in names
+    assert "Candidatus Nanopusillus phoceensis" not in names
+
+    stolen_columns, stolen = _tsv(TEAMS / "especes_volees.tsv")
+    assert len(stolen) == 34
+    assert stolen_columns[:1] == ["nom_IHU"]
+    assert {"auteurs_concurrents", "equipe_institution", "ville", "pays"} <= set(stolen_columns)
+    candidates = [row for row in stolen if row["statut"] == "candidate_a_verifier"]
+    assert [row["nom_IHU"] for row in candidates] == ["Nialla diattae"]
+    confirmed = [row for row in stolen if row["statut"] != "candidate_a_verifier"]
+    assert len(confirmed) == 33
+    for row in confirmed:
+        assert row["auteurs_concurrents"]
+        assert row["equipe_institution"]
+        assert row["ville"]
+        assert row["pays"]
+
+    false_columns, false_rows = _tsv(TEAMS / "fausses_nouvelles_especes.tsv")
+    assert len(false_rows) == 26
+    assert {"auteurs_concurrents", "equipe_institution", "ville", "pays", "doi_validation"} <= set(
+        false_columns
+    )
+    assert false_rows[-1]["nom_propose_IHU"] == "Caecibacter massiliensis"
+    for row in false_rows:
+        assert row["auteurs_concurrents"]
+        assert row["equipe_institution"]
+        assert row["ville"]
+        assert row["pays"]
+        assert row["doi_validation"]
+
+    candidatus_columns, candidatus = _tsv(TEAMS / "candidatus_non_cultivees.tsv")
+    assert len(candidatus) == 1
+    assert candidatus[0]["nom_candidatus"] == "Candidatus Nanopusillus phoceensis"
+    assert candidatus[0]["doi"] == "10.1016/j.isci.2024.109488"
+    assert "doi" in candidatus_columns

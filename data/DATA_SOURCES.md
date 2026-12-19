@@ -40,6 +40,20 @@ On 2026-12-06 the manifest has 335 lists (113 validation, 219 notification, 3 co
 
 `--cross-check` matches each of the 572 library names, synonyms, and basonyms, and compares type-strain tokens (CSUR, Marseille-P/Q/QA, DSM, CECT, and the other collection prefixes in the script). A confirmation requires the binomial. A shared strain token under a different binomial is recorded and does not change the status. Sixty-two names were confirmed from the parsed lists (58 with a shared type-strain token, 4 from a notification list that does not print the type strain). Twelve October-seed rows that were "effectively published, not validly published" are now `validly published` from those lists. Ninety-six seed rows marked validly published were not in the parsed full texts, so they stay unconfirmed.
 
+## Team catalogue v63 (2026-12-19)
+
+The active team catalogue is `data/teams/culturomics_species_by_team.tsv`, mirrored in `data/teams/species_verification.tsv`. On 2026-12-19 both files were replaced with the finalized `v63` table dated 2026-12-14. The table has 1,042 species rows: 705 `IHUMI` and 337 comparative-team rows. Isolation categories are `Culturomique microbienne humaine` 861, `Diagnostic clinique` 85, `Indéterminé` 43, `Environnement / non humain` 25, `Culture ciblée` 10, `Co-culture amibienne` 9, and `Culture Tiques` 9. The previous 45 catalogue columns are retained. `v63` adds `categorie_isolement` and the curator columns `origine_rayan`, `phylum_rayan`, `statut_lpsn_rayan`, `nom_Rayan_synonyme`, `absent_repertoire_Rayan`, `source_maj`, `doi_description_statut`, `doi_description_candidat`, `doi_description_note`, and `categorie_isolement_note`.
+
+This catalogue is distinct from the 572-species annotation library in `src/ihubiome/data/culturomics/species.jsonl`. The library, QC tables, and bundled 16S sequences were not rebuilt from `v63`. `data/teams/team_chronology.tsv` and `VERIFICATION_REPORT.md` still describe the previous 911-row table.
+
+Three registries finalized on 2026-12-18/19 sit beside the catalogue:
+
+- `data/teams/especes_volees.tsv` — 34 rows: 33 confirmed stolen species and one candidate, *Nialla diattae*. Each confirmed row records the validating authors, team or institution, city, and country.
+- `data/teams/fausses_nouvelles_especes.tsv` — 26 archived false new species, including *Caecibacter massiliensis* (#26), with the same prior-art attribution fields plus DOI.
+- `data/teams/candidatus_non_cultivees.tsv` — 1 uncultured *Candidatus* species, *Ca.* Nanopusillus phoceensis.
+
+No row, DOI, or attribution field was added or rewritten in this update.
+
 ## Licenses
 
 This repository is licensed under CC BY-NC-ND 4.0. NCBI taxonomy and assembly records are US government work. LPSN excerpts used for the spotlight species are CC BY-SA 4.0; cite Freese et al., Nucleic Acids Research 2026, DOI 10.1093/nar/gkaf1110, and link each LPSN page stored on the record. Access date: 2026-12-06. The trait file quotes only sentences taken from the papers cited on each row.
